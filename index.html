@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Weather App | City‑specific backgrounds</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ========== YOUR ORIGINAL STYLES (unchanged) ========== */
+        :root {
+            --white: #ffffff;
+            --off-white: #e5e5e5;
+            --transp-white-1: rgba(255, 255, 255, 0.25);
+            --transp-white-2: rgba(255, 255, 255, 0.18);
+            --blue-1: #62b8f5;
+            --blue-2: #4475ef;
+            --shadow: rgba(3, 46, 87, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+        body {
+            background-image: url('https://images.pexels.com/photos/3008509/pexels-photo-3008509.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            background-size: cover; background-repeat: no-repeat; background-position: center center;
+            background-attachment: fixed; margin: 0; min-height: 100vh; width: 100%;
+            transition: background-image 0.5s ease-in-out; position: relative;
+        }
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(2px); z-index: -1;
+        }
+        h1.heading { text-align: center; color: rgb(5, 41, 51); margin-bottom: 15px; font-weight: 700; font-size: 2rem; }
+        h2 { font-size: 2rem; }
+        form { display: grid; grid-template-columns: 72% 25%; grid-gap: 3%; margin-bottom: 1rem; }
+        .container {
+            width: 50%; background: var(--transp-white-2); backdrop-filter: blur(12px);
+            margin: 5rem auto; padding: 2rem; border: 2px solid var(--transp-white-2);
+            border-radius: 20px; color: rgb(5, 41, 51); min-height: 560px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+        }
+        input, .btn {
+            background-color: transparent; padding: 0.8rem 1rem; border-radius: 12px;
+            outline: none; border: 1px solid white; font-weight: 500; transition: all 0.25s;
+        }
+        input { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(3px); color: #0a2f3f; }
+        input::placeholder { color: #1e4a5f; }
+        input:focus { background: rgba(255, 255, 255, 0.98); border-color: #04009A; box-shadow: 0 0 0 2px rgba(4,0,154,0.2); }
+        .btn {
+            padding: 0.8rem 1rem; border: 2px solid #04009A; cursor: pointer;
+            color: #4475ef; background-color: rgba(255,255,255,0.5); border-radius: 12px;
+            font-weight: 700; transition: 0.3s;
+        }
+        .btn:hover { transform: translateY(-3px); background-color: rgb(5,41,51); color: #fff; border-color: rgb(5,41,51); }
+        .weather { margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+        .left {
+            width: 100%; padding: 1rem 0.8rem 0.8rem; border-radius: 16px 0 0 16px;
+            line-height: 2.8; text-transform: uppercase; background: var(--transp-white-2);
+            backdrop-filter: blur(10px); flex: 1.2; min-width: 180px;
+        }
+        .temp { text-align: center; margin-top: 15px; font-weight: 800; font-size: 2.7rem; }
+        .city { margin-top: -18px; text-align: center; font-size: 1.6rem; font-weight: 600; word-break: break-word; }
+        .right {
+            border-radius: 16px; text-align: center; width: 100%; line-height: 2.2;
+            background: var(--transp-white-2); backdrop-filter: blur(10px); flex: 1;
+            min-width: 150px; padding: 0.5rem 0;
+        }
+        .icon img { filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.3)); width: 100px; }
+        .condition { height: auto; border-radius: 10px; color: rgb(5,41,51); font-size: 1.1rem; font-weight: 500; text-transform: capitalize; }
+        .condition p:first-child { font-weight: 700; }
+        .condition p:last-child { font-size: 0.95rem; opacity: 0.9; }
+        @media only screen and (max-width: 1000px) { .container { width: 80%; } }
+        @media only screen and (max-width: 700px) {
+            .weather { flex-direction: column; }
+            .container { width: 90%; margin: 2rem auto; padding: 1.5rem; }
+            .right, .left { border-radius: 16px; }
+            form { grid-template-columns: 100%; gap: 10px; }
+            .temp { font-size: 2.2rem; }
+        }
+        footer { text-align: center; margin-top: 1.8rem; font-size: 0.7rem; color: rgb(5,41,51); font-weight: 500; background: rgba(255,255,240,0.3); width: fit-content; margin-left: auto; margin-right: auto; padding: 5px 14px; border-radius: 40px; }
+    </style>
+</head>
+<body id="appBody">
+    <div class="container">
+        <h1 class="heading">🌤️ Weather App</h1>
+        <form id="weatherForm">
+            <input type="text" id="cityInput" name="city" placeholder="Enter City (e.g., Paris, London, Harare, Victoria Falls)" autocomplete="off">
+            <button type="submit" class="btn" id="searchBtn">Search</button>
+        </form>
+        <div class="weather" id="weatherContainer">
+            <div class="left">
+                <h2 class="temp" id="tempDisplay">--° C</h2>
+                <h2 class="city" id="cityDisplay">Your city</h2>
+            </div>
+            <div class="right">
+                <div class="icon">
+                    <img id="weatherIcon" src="http://openweathermap.org/img/w/02d.png" alt="weather icon" width="100">
+                </div>
+                <div class="condition">
+                    <p id="descriptionText">Clear sky</p>
+                    <p id="dayText">--</p>
+                </div>
+            </div>
+        </div>
+        <footer>🌎 Real-time weather • OpenWeather API • City images by Pexels</footer>
+    </div>
+
+    <script>
+        // ======================== CONFIGURATION ========================
+        const WEATHER_API_KEY = "06c921750b9a82d8f5d1294e1586276f";  // public demo key – replace with your own if needed
+        const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+        
+        // 🔑 PEXELS API KEY – GET YOUR FREE KEY FROM https://www.pexels.com/api/
+        // Replace the placeholder below with your actual Pexels API key.
+        const PEXELS_API_KEY = "YOUR_PEXELS_API_KEY_HERE";  // <-- PASTE YOUR KEY HERE
+        
+        const DEFAULT_BG = "https://images.pexels.com/photos/3008509/pexels-photo-3008509.jpeg?auto=compress&cs=tinysrgb&w=1600";
+        
+        // Helper: get local day name from Unix timestamp and timezone offset
+        function getLocalDayName(dtUnix, timezoneOffsetSec = 0) {
+            if (!dtUnix) return "Today";
+            const utcDate = new Date(dtUnix * 1000);
+            const localDate = new Date(utcDate.getTime() + timezoneOffsetSec * 1000);
+            return localDate.toLocaleDateString('en-US', { weekday: 'long' });
+        }
+        
+        // ---------- FETCH CITY BACKGROUND IMAGE FROM PEXELS ----------
+        async function fetchCityBackground(cityName) {
+            // If no API key provided, skip and return null (fallback to default)
+            if (!PEXELS_API_KEY || PEXELS_API_KEY === "YOUR_PEXELS_API_KEY_HERE") {
+                console.log("⚠️ No valid Pexels API key – using default background.");
+                return null;
+            }
+            
+            // Use the city name as query, add "city landmark" for better results
+            const query = `${cityName} city skyline landmark`;
+            const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=1&orientation=landscape`;
+            
+            try {
+                const response = await fetch(url, {
+                    headers: { Authorization: PEXELS_API_KEY }
+                });
+                if (!response.ok) throw new Error(`Pexels API error: ${response.status}`);
+                const data = await response.json();
+                if (data.photos && data.photos.length > 0) {
+                    // Use "large2x" for high quality background
+                    return data.photos[0].src.large2x;
+                }
+                return null;
+            } catch (error) {
+                console.error("Pexels fetch failed:", error);
+                return null;
+            }
+        }
+        
+        // ---------- UPDATE BACKGROUND IMAGE (city-specific or default) ----------
+        async function updateCityBackground(cityName) {
+            if (!cityName) return;
+            const bgUrl = await fetchCityBackground(cityName);
+            const body = document.getElementById('appBody');
+            if (bgUrl) {
+                body.style.backgroundImage = `url('${bgUrl}')`;
+                body.style.backgroundSize = "cover";
+                body.style.backgroundPosition = "center center";
+            } else {
+                // fallback: keep existing background or default
+                body.style.backgroundImage = `url('${DEFAULT_BG}')`;
+            }
+        }
+        
+        // ---------- WEATHER FETCHING (with exception handling) ----------
+        async function fetchWeather(cityName) {
+            if (!cityName || cityName.trim() === "") {
+                alert("Please enter a city name 🌍");
+                return;
+            }
+            const trimmedCity = cityName.trim();
+            
+            // Show loading UI
+            document.getElementById('tempDisplay').innerHTML = '⏳ ...';
+            document.getElementById('cityDisplay').innerHTML = trimmedCity;
+            document.getElementById('descriptionText').innerHTML = 'Fetching weather';
+            document.getElementById('dayText').innerHTML = 'Please wait';
+            
+            const url = `${BASE_URL}?q=${encodeURIComponent(trimmedCity)}&units=metric&appid=${WEATHER_API_KEY}`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (!response.ok || data.cod !== 200) {
+                    // Exactly the alert from your Django template
+                    alert("City information is not available to Weather API");
+                    // Reset UI to error state + fallback background
+                    document.getElementById('tempDisplay').innerHTML = '--° C';
+                    document.getElementById('cityDisplay').innerHTML = `${trimmedCity} (not found)`;
+                    document.getElementById('descriptionText').innerHTML = '❌ No data available';
+                    document.getElementById('dayText').innerHTML = 'Try another city';
+                    document.getElementById('weatherIcon').src = "http://openweathermap.org/img/w/50d.png";
+                    document.getElementById('appBody').style.backgroundImage = `url('${DEFAULT_BG}')`;
+                    return;
+                }
+                
+                // Success – extract weather data
+                const tempCelsius = Math.round(data.main.temp);
+                const cityFinal = data.name;
+                const countryCode = data.sys.country ? `, ${data.sys.country}` : '';
+                const description = data.weather[0].description;
+                const iconCode = data.weather[0].icon;
+                const dtUnix = data.dt;
+                const timezoneOffset = data.timezone || 0;
+                const dayName = getLocalDayName(dtUnix, timezoneOffset);
+                
+                // Update DOM with weather info
+                document.getElementById('tempDisplay').innerHTML = `${tempCelsius}° C`;
+                document.getElementById('cityDisplay').innerHTML = `${cityFinal}${countryCode}`;
+                document.getElementById('descriptionText').innerHTML = description.charAt(0).toUpperCase() + description.slice(1);
+                document.getElementById('dayText').innerHTML = dayName;
+                document.getElementById('weatherIcon').src = `http://openweathermap.org/img/w/${iconCode}.png`;
+                
+                // 🔥 CHANGE BACKGROUND ACCORDING TO THE CITY (your main request)
+                await updateCityBackground(cityFinal);
+                
+            } catch (error) {
+                console.error("Network error:", error);
+                alert("City information is not available to Weather API");
+                document.getElementById('tempDisplay').innerHTML = '--° C';
+                document.getElementById('cityDisplay').innerHTML = trimmedCity;
+                document.getElementById('descriptionText').innerHTML = 'Connection error';
+                document.getElementById('dayText').innerHTML = 'Check network';
+                document.getElementById('weatherIcon').src = "http://openweathermap.org/img/w/50d.png";
+                document.getElementById('appBody').style.backgroundImage = `url('${DEFAULT_BG}')`;
+            }
+        }
+        
+        // ---------- FORM SUBMISSION ----------
+        const form = document.getElementById('weatherForm');
+        const cityInput = document.getElementById('cityInput');
+        
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const cityValue = cityInput.value.trim();
+            if (cityValue === "") {
+                alert("Please enter a city name 🌆");
+                return;
+            }
+            fetchWeather(cityValue);
+        });
+        
+        // ---------- PAGE LOAD: set default background and focus ----------
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('appBody').style.backgroundImage = `url('${DEFAULT_BG}')`;
+            document.getElementById('tempDisplay').innerHTML = '--° C';
+            document.getElementById('cityDisplay').innerHTML = 'Your city';
+            document.getElementById('descriptionText').innerHTML = 'Enter a city above';
+            document.getElementById('dayText').innerHTML = '☁️ Ready';
+            cityInput.focus();
+            console.log("Weather app ready – city backgrounds will update on search (requires Pexels API key)");
+        });
+    </script>
+</body>
+</html>
